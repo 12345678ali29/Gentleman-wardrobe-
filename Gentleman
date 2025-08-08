@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Men's Shalwar Kameez Store Pakistan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: #008080;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+      padding: 10px;
+      width: calc(33% - 10px);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-card img {
+      width: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+      height: 200px;
+    }
+    .product-info {
+      padding: 10px 0;
+    }
+    .product-info h3 {
+      margin: 0 0 5px 0;
+    }
+    .price {
+      color: #008080;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #008080;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #006666;
+    }
+    #cart {
+      position: fixed;
+      right: 0;
+      top: 60px;
+      background: white;
+      width: 300px;
+      max-height: 80vh;
+      overflow-y: auto;
+      border-left: 2px solid #008080;
+      padding: 20px;
+      box-shadow: -2px 0 5px rgb(0 0 0 / 0.1);
+    }
+    #cart h2 {
+      margin-top: 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .cart-item button {
+      background: red;
+      padding: 5px 8px;
+      font-size: 14px;
+    }
+    #checkout-form {
+      margin-top: 20px;
+      display: none;
+      flex-direction: column;
+    }
+    #checkout-form input {
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 3px;
+      border: 1px solid #ccc;
+    }
+    #checkout-form button {
+      background: green;
+    }
+    #empty-msg {
+      color: #888;
+      font-style: italic;
+    }
+    @media(max-width: 768px) {
+      .product-card {
+        width: calc(50% - 10px);
+      }
+      #cart {
+        width: 100%;
+        max-height: none;
+        position: static;
+        border-left: none;
+        box-shadow: none;
+        padding: 10px;
+      }
+    }
+    @media(max-width: 480px) {
+      .product-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Men's Shalwar Kameez Store - Pakistan</h1>
+</header>
+
+<div class="container">
+  <h2>Our Products</h2>
+  <div class="products" id="product-list">
+    <!-- Products inserted here by JS -->
+  </div>
+</div>
+
+<div id="cart">
+  <h2>Shopping Cart</h2>
+  <div id="cart-items"></div>
+  <p id="empty-msg">Your cart is empty.</p>
+  <p><strong>Total: </strong> Rs. <span id="cart-total">0</span></p>
+  <button id="checkout-btn" disabled>Checkout</button>
+
+  <form id="checkout-form">
+    <h3>Checkout</h3>
+    <input type="text" id="name" placeholder="Full Name" required />
+    <input type="text" id="address" placeholder="Address" required />
+    <input type="tel" id="phone" placeholder="Phone Number" required />
+    <button type="submit">Place Order</button>
+  </form>
+</div>
+
+<script>
+  // Sample product data
+  const products = [
+    {
+      id: 1,
+      name: "Classic White Shalwar Kameez",
+      price: 1500,
+      image: "https://i.imgur.com/6RsXxh8.jpg",
+      description: "Elegant white shalwar kameez made from cotton."
+    },
+    {
+      id: 2,
+      name: "Black Embroidered Shalwar Kameez",
+      price: 2500,
+      image: "https://i.imgur.com/ysQwVjj.jpg",
+      description: "Traditional black embroidered design, perfect for events."
+    },
+    {
+      id: 3,
+      name: "Light Blue Casual Shalwar Kameez",
+      price: 1800,
+      image: "https://i.imgur.com/9JZ9n6J.jpg",
+      description: "Comfortable light blue shalwar kameez for daily wear."
+    },
+    {
+      id: 4,
+      name: "Grey Designer Shalwar Kameez",
+      price: 3500,
+      image: "https://i.imgur.com/R50OLJK.jpg",
+      description: "Stylish grey designer shalwar kameez with modern cuts."
+    },
+    {
+      id: 5,
+      name: "Beige Summer Shalwar Kameez",
+      price: 1400,
+      image: "https://i.imgur.com/W1TYxoi.jpg",
+      description: "Lightweight and breathable beige shalwar kameez."
+    },
+    {
+      id: 6,
+      name: "Dark Green Festive Shalwar Kameez",
+      price: 4000,
+      image: "https://i.imgur.com/0BjyhWb.jpg",
+      description: "Perfect for celebrations, with rich embroidery."
+    },
+  ];
+
+  const productListEl = document.getElementById('product-list');
+  const cartItemsEl = document.getElementById('cart-items');
+  const cartTotalEl = document.getElementById('cart-total');
+  const emptyMsgEl = document.getElementById('empty-msg');
+  const checkoutBtn = document.getElementById('checkout-btn');
+  const checkoutForm = document.getElementById('checkout-form');
+
+  let cart = [];
+
+  function renderProducts() {
+    productListEl.innerHTML = '';
+    products.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      card.innerHTML = `
+        <img src="${prod.image}" alt="${prod.name}" />
+        <div class="product-info">
+          <h3>${prod.name}</h3>
+          <p>${prod.description}</p>
+          <p class="price">Rs. ${prod.price}</p>
+          <button onclick="addToCart(${prod.id})">Add to Cart</button>
+        </div>
+      `;
+
+      productListEl.appendChild(card);
+    });
+  }
+
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const cartItem = cart.find(item => item.id === id);
+    if (cartItem) {
+      cartItem.qty++;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+    renderCart();
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    renderCart();
+  }
+
+  function renderCart() {
+    cartItemsEl.innerHTML = '';
+    if (cart.length === 0) {
+      emptyMsgEl.style.display = 'block';
+      checkoutBtn.disabled = true;
+      checkoutForm.style.display = 'none';
+      return;
+    } else {
+      emptyMsgEl.style.display = 'none';
+      checkoutBtn.disabled = false;
+    }
+
+    let total = 0;
+    cart.forEach(item => {
+      total += item.price * item.qty;
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <div>
+          ${item.name} x${item.qty} <br> Rs. ${item.price * item.qty}
+        </div>
+        <button onclick="removeFromCart(${item.id})">X</button>
+      `;
+      cartItemsEl.appendChild(div);
+    });
+    cartTotalEl.textContent = total;
+  }
+
+  checkoutBtn.addEventListener('click', () => {
+    checkoutForm.style.display = checkoutForm.style.display === 'flex' ? 'none' : 'flex';
+  });
+
+  checkoutForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (cart.length === 0) {
+      alert("Cart is empty!");
+      return;
+    }
+    const name = document.getElementById('name').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+
+    if (!name || !address || !phone) {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    alert(`Thank you ${name}! Your order has been placed.\nWe will contact you soon at ${phone}.`);
+    cart = [];
+    renderCart();
+    checkoutForm.style.display = 'none';
+    checkoutForm.reset();
+  });
+
+  renderProducts();
+  renderCart();
+</script>
+
+</body>
+</html>
